@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Administration & Émargement — MARHABA 2026 | Section AEEMCI EMSP</title>
+
+  <link rel="icon" type="image/jpeg" href="logo-aeemci.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            emsp: {
+              navy: '#0B2545',
+              navyDeep: '#061529',
+              blue: '#133E87',
+              gold: '#F59E0B',
+              goldDark: '#D97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card-surface {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px -3px rgba(11, 37, 69, 0.05);
+    }
+    .pro-input-sm {
+      height: 40px;
+      padding: 0 12px;
+      font-size: 13.5px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .pro-input-sm:focus {
+      outline: none;
+      border-color: #133E87;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(19, 62, 135, 0.1);
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl transition-all duration-300 opacity-0 pointer-events-none translate-y-2 flex items-center gap-2.5 max-w-xs">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+    <span id="toast-msg">Opération réussie.</span>
+  </div>
+
+  <!-- AUTH OVERLAY -->
+  <div id="authOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-8 shadow-2xl text-center border border-slate-200">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-emsp-goldDark flex items-center justify-center text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+
+      <h2 class="text-xl font-extrabold text-emsp-navy font-display">Espace Secrétariat Général</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-6">
+        MARHABA 2026 · Section AEEMCI EMSP Abidjan<br>
+        Saisissez le code d'accès organisateur.
+      </p>
+
+      <form onsubmit="verifierPin(event)" class="space-y-4">
+        <input type="password" id="pinInput" placeholder="Code PIN (ex: emsp2026)" class="w-full text-center tracking-widest text-base font-mono font-bold py-3 px-4 rounded-xl border border-slate-300 focus:outline-none focus:border-emsp-blue focus:ring-4 focus:ring-blue-100">
+        <button type="submit" class="w-full py-3 bg-emsp-navy hover:bg-emsp-blue text-white font-bold rounded-xl text-sm transition-all shadow-sm">
+          Déverrouiller le Tableau de Bord
+        </button>
+        <div id="authErrorMsg" class="hidden text-xs text-red-600 font-semibold">
+          Code incorrect. Veuillez réessayer.
+        </div>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 text-xs">
+        <a href="index.html" class="text-emsp-blue hover:underline font-semibold inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+          Retour au portail public
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN APP -->
+  <div id="appAdmin" class="hidden flex-grow flex flex-col">
+    
+    <!-- Header -->
+    <header class="bg-emsp-navy text-white shadow-md sticky top-0 z-40 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/60 bg-white p-0.5 shrink-0">
+            <img src="logo-aeemci.jpeg" alt="AEEMCI" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <div class="text-sm font-extrabold uppercase font-display text-white tracking-tight">
+              Secrétariat Général · MARHABA 2026
+            </div>
+            <div class="text-[11px] text-amber-300 font-medium">
+              Section AEEMCI EMSP Abidjan · Gestion & Émargement
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="index.html" target="_blank" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            <span>Portail public</span>
+          </a>
+
+          <button onclick="ouvrirModalAjout()" class="px-3.5 py-2 rounded-xl bg-emsp-gold hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors inline-flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Inscrire sur place</span>
+          </button>
+
+          <button onclick="exporterCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-file-csv"></i>
+            <span>Export Excel</span>
+          </button>
+
+          <button onclick="deconnexion()" title="Verrouiller la session" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500/80 text-white flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-power-off text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow space-y-5 w-full">
+
+      <!-- KPI GRID -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div class="card-surface p-4 rounded-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Inscrits</div>
+          <div id="statTotal" class="text-2xl sm:text-3xl font-black text-emsp-navy mt-1 font-mono">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Pass générés</div>
+        </div>
+
+        <div class="card-surface p-4 rounded-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nouveaux 2026</div>
+          <div id="statNouveaux" class="text-2xl sm:text-3xl font-black text-emsp-goldDark mt-1 font-mono">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Rentrée EMSP</div>
+        </div>
+
+        <div class="card-surface p-4 rounded-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Émargés (Jour J)</div>
+          <div id="statPresents" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1 font-mono">0</div>
+          <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
+            <div id="barPresence" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="statTauxPresence" class="text-[10px] text-emerald-700 font-bold mt-1">0% de présence</div>
+        </div>
+
+        <div class="card-surface p-4 rounded-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Frères / Sœurs</div>
+          <div id="statGenre" class="text-lg sm:text-xl font-black text-slate-800 mt-2 font-mono">0 / 0</div>
+          <div class="text-[11px] text-slate-500 mt-1">Répartition</div>
+        </div>
+
+        <div class="card-surface p-4 rounded-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Campus EMSP</div>
+          <div id="statCampus" class="text-2xl sm:text-3xl font-black text-emsp-blue mt-1 font-mono">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Résidents internes</div>
+        </div>
+
+        <div class="card-surface p-4 rounded-2xl">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Alumni / Invités</div>
+          <div id="statAlumni" class="text-2xl sm:text-3xl font-black text-purple-600 mt-1 font-mono">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Diplômés & Externes</div>
+        </div>
+      </div>
+
+      <!-- QUICK CHECK-IN EXPRESS BAR -->
+      <div class="card-surface p-4 rounded-2xl bg-gradient-to-r from-blue-50/70 to-amber-50/50 border-blue-200/70">
+        <form onsubmit="pointageExpress(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex items-center gap-2.5 text-emsp-navy shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-emsp-navy text-emsp-gold flex items-center justify-center">
+              <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider font-display">Pointage Express Accueil</div>
+              <div class="text-[11px] text-slate-500">Saisir ou scanner l'ID Pass ou le téléphone</div>
+            </div>
+          </div>
+
+          <div class="flex-1 flex gap-2">
+            <input type="text" id="expressCheckinInput" placeholder="Ex: MRHB-26-4821 ou 0700000000" class="pro-input-sm flex-1 font-mono bg-white">
+            <button type="submit" class="px-4 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shrink-0 flex items-center gap-1.5">
+              <i class="fa-solid fa-user-check"></i>
+              <span>Valider présence</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- FILTERS BAR -->
+      <div class="card-surface p-4 rounded-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="filterSearch" oninput="appliquerFiltres()" placeholder="Filtrer par nom, prénoms, téléphone, ID Pass..." class="pro-input-sm w-full pl-9">
+          </div>
+
+          <div class="sm:col-span-3">
+            <select id="filterStatut" onchange="appliquerFiltres()" class="pro-input-sm w-full">
+              <option value="">Tous les statuts</option>
+              <option value="Nouvel étudiant">Nouveaux étudiants</option>
+              <option value="Ancien étudiant">Anciens étudiants</option>
+              <option value="Auditeur / Stagiaire">Auditeurs / Stagiaires</option>
+              <option value="Alumni / Diplômé">Alumni / Diplômés</option>
+              <option value="Invité extérieur">Invités extérieurs</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <select id="filterPresence" onchange="appliquerFiltres()" class="pro-input-sm w-full">
+              <option value="">Présence (Tous)</option>
+              <option value="present">Présents uniquement</option>
+              <option value="absent">Non émargés</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <select id="filterGenre" onchange="appliquerFiltres()" class="pro-input-sm w-full">
+              <option value="">Genre (Tous)</option>
+              <option value="Frère">Frères</option>
+              <option value="Sœur">Sœurs</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTICIPANTS TABLE -->
+      <div class="card-surface rounded-2xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm text-slate-900 font-display">Registre des Participants MARHABA 2026</span>
+            <span id="badgeCountFiltre" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0</span>
+          </div>
+          <button onclick="chargerDonnees(true)" class="text-xs text-emsp-blue hover:text-emsp-goldDark font-semibold inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Actualiser</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-[11px] border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Pass ID</th>
+                <th class="py-3 px-4">Participant</th>
+                <th class="py-3 px-4">Statut & Filière</th>
+                <th class="py-3 px-4">WhatsApp</th>
+                <th class="py-3 px-4 text-center">Émargement</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyParticipants" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="6" class="text-center py-8 text-slate-400">
+                  <i class="fa-solid fa-spinner fa-spin mr-2"></i> Chargement des données...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL AJOUT SUR PLACE -->
+  <div id="modalAjout" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button onclick="fermerModalAjout()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <h3 class="text-lg font-extrabold text-emsp-navy font-display mb-4">Inscrire un participant sur place</h3>
+
+      <form onsubmit="enregistrerManuel(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Nom *</label>
+            <input type="text" id="mNom" required class="pro-input-sm w-full">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Prénoms *</label>
+            <input type="text" id="mPrenoms" required class="pro-input-sm w-full">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Genre</label>
+            <select id="mGenre" class="pro-input-sm w-full">
+              <option value="Frère">Frère</option>
+              <option value="Sœur">Sœur</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Statut EMSP</label>
+            <select id="mStatut" class="pro-input-sm w-full">
+              <option value="Nouvel étudiant">Nouvel étudiant</option>
+              <option value="Ancien étudiant">Ancien étudiant</option>
+              <option value="Auditeur / Stagiaire">Auditeur / Stagiaire</option>
+              <option value="Alumni / Diplômé">Alumni / Diplômé</option>
+              <option value="Invité extérieur">Invité extérieur</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filière</label>
+            <input type="text" id="mFiliere" placeholder="Ex: Télécoms" class="pro-input-sm w-full">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Téléphone *</label>
+            <input type="tel" id="mTelephone" required placeholder="0700000000" class="pro-input-sm w-full font-mono">
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2">
+          <button type="button" onclick="fermerModalAjout()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">
+            Annuler
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emsp-navy hover:bg-emsp-blue">
+            Valider & Émarger
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="supabase.js"></script>
+  <script>
+    const VALID_PINS = ["emsp2026", "marhaba2026", "aeemci2026", "sg2026"];
+    let allParticipants = [];
+    let filteredParticipants = [];
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-msg').innerText = message;
+      icon.className = type === 'error'
+        ? 'fa-solid fa-circle-exclamation text-amber-400 text-sm'
+        : 'fa-solid fa-circle-check text-emerald-400 text-sm';
+
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 3200);
+    }
+
+    function verifierPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim().toLowerCase();
+      if (VALID_PINS.includes(pin)) {
+        sessionStorage.setItem("marhaba_admin_auth", "true");
+        document.getElementById('authOverlay').classList.add('hidden');
+        document.getElementById('appAdmin').classList.remove('hidden');
+        chargerDonnees();
+      } else {
+        document.getElementById('authErrorMsg').classList.remove('hidden');
+      }
+    }
+
+    function checkAuthOnLoad() {
+      if (sessionStorage.getItem("marhaba_admin_auth") === "true") {
+        document.getElementById('authOverlay').classList.add('hidden');
+        document.getElementById('appAdmin').classList.remove('hidden');
+        chargerDonnees();
+      }
+    }
+
+    function deconnexion() {
+      sessionStorage.removeItem("marhaba_admin_auth");
+      window.location.reload();
+    }
+
+    async function chargerDonnees(notify = false) {
+      allParticipants = await MarhabaDB.getAll();
+      calculerStats();
+      appliquerFiltres();
+      if (notify) showToast("Liste actualisée.");
+    }
+
+    function calculerStats() {
+      const total = allParticipants.length;
+      const nouveaux = allParticipants.filter(p => p.statut === 'Nouvel étudiant').length;
+      const presents = allParticipants.filter(p => p.est_present).length;
+      const freres = allParticipants.filter(p => p.genre === 'Frère').length;
+      const soeurs = allParticipants.filter(p => p.genre === 'Sœur').length;
+      const campus = allParticipants.filter(p => (p.residence || '').toLowerCase().includes('campus') && !(p.residence || '').toLowerCase().includes('hors')).length;
+      const alumni = allParticipants.filter(p => p.statut === 'Alumni / Diplômé' || p.statut === 'Invité extérieur').length;
+      const pct = total > 0 ? Math.round((presents / total) * 100) : 0;
+
+      document.getElementById('statTotal').innerText = total;
+      document.getElementById('statNouveaux').innerText = nouveaux;
+      document.getElementById('statPresents').innerText = presents;
+      document.getElementById('barPresence').style.width = `${pct}%`;
+      document.getElementById('statTauxPresence').innerText = `${pct}% de présence`;
+      document.getElementById('statGenre').innerText = `${freres} H / ${soeurs} F`;
+      document.getElementById('statCampus').innerText = campus;
+      document.getElementById('statAlumni').innerText = alumni;
+    }
+
+    function appliquerFiltres() {
+      const q = document.getElementById('filterSearch').value.toLowerCase().trim();
+      const statut = document.getElementById('filterStatut').value;
+      const presence = document.getElementById('filterPresence').value;
+      const genre = document.getElementById('filterGenre').value;
+
+      filteredParticipants = allParticipants.filter(p => {
+        const matchQ = !q ||
+          (p.nom || '').toLowerCase().includes(q) ||
+          (p.prenoms || '').toLowerCase().includes(q) ||
+          (p.telephone || '').includes(q) ||
+          (p.id_pass || '').toLowerCase().includes(q);
+        const matchStatut = !statut || p.statut === statut;
+        let matchPresence = true;
+        if (presence === 'present') matchPresence = p.est_present === true;
+        if (presence === 'absent') matchPresence = !p.est_present;
+        const matchGenre = !genre || p.genre === genre;
+        return matchQ && matchStatut && matchPresence && matchGenre;
+      });
+
+      document.getElementById('badgeCountFiltre').innerText = filteredParticipants.length;
+      rendreTable();
+    }
+
+    function rendreTable() {
+      const tbody = document.getElementById('tbodyParticipants');
+      tbody.innerHTML = '';
+
+      if (filteredParticipants.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-10 text-slate-400">
+              Aucun participant enregistré pour ces critères.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filteredParticipants.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.className = `hover:bg-slate-50 transition-colors ${p.est_present ? 'bg-emerald-50/40' : ''}`;
+
+        const cleanPhone = MarhabaDB.normalizePhone(p.telephone);
+        const whatsappMsg = encodeURIComponent(
+          `Salam Aleykoum cher(e) ${p.prenoms} ! C'est le Secrétariat de la Section AEEMCI EMSP. Votre inscription à MARHABA 2026 (Samedi 12 Décembre à 09H00) est confirmée. Pass ID : ${p.id_pass}.`
+        );
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-mono font-bold text-emsp-navy whitespace-nowrap">
+            ${p.id_pass || 'N/A'}
+          </td>
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-900">${p.nom} ${p.prenoms}</div>
+            <div class="text-[11px] text-slate-500">${p.genre} · ${p.residence || 'Hors campus'}</div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+              p.statut === 'Nouvel étudiant' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'
+            }">
+              ${p.statut}
+            </span>
+            <div class="text-[11px] text-slate-500 mt-0.5">${p.filiere || 'Tronc commun'} · ${p.niveau || 'L1'}</div>
+          </td>
+          <td class="py-3 px-4 font-mono text-xs whitespace-nowrap">
+            <div class="text-slate-800 font-semibold">${p.telephone}</div>
+            <a href="https://wa.me/225${cleanPhone}?text=${whatsappMsg}" target="_blank" class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-sans font-semibold hover:underline">
+              <i class="fa-brands fa-whatsapp"></i> Contacter
+            </a>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="togglePresence('${p.id_pass}', ${!p.est_present})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              p.est_present
+                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                : 'bg-slate-100 text-slate-700 hover:bg-emerald-100 hover:text-emerald-800 border border-slate-200'
+            }">
+              <i class="fa-solid ${p.est_present ? 'fa-check' : 'fa-user-check'} mr-1"></i>
+              ${p.est_present ? 'Présent' : 'Pointer'}
+            </button>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="supprimerParticipant('${p.id_pass}')" title="Supprimer" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function pointageExpress(e) {
+      e.preventDefault();
+      const input = document.getElementById('expressCheckinInput');
+      const q = input.value.trim();
+      if (!q) return;
+
+      const found = await MarhabaDB.findByQuery(q);
+      if (!found) {
+        showToast("Aucun Pass trouvé pour : " + q, "error");
+        return;
+      }
+
+      if (found.est_present) {
+        showToast(`${found.nom} ${found.prenoms} est déjà émargé(e).`);
+      } else {
+        await MarhabaDB.updateCheckIn(found.id_pass, true);
+        await chargerDonnees();
+        showToast(`Présence validée : ${found.nom} ${found.prenoms} (${found.id_pass})`);
+      }
+      input.value = '';
+      input.focus();
+    }
+
+    async function togglePresence(idPass, isPresent) {
+      await MarhabaDB.updateCheckIn(idPass, isPresent);
+      await chargerDonnees();
+      showToast(isPresent ? "Participant pointé présent !" : "Pointage annulé.");
+    }
+
+    async function supprimerParticipant(idPass) {
+      if (!confirm("Confirmer la suppression définitive de ce participant ?")) return;
+      await MarhabaDB.remove(idPass);
+      await chargerDonnees();
+      showToast("Participant supprimé.");
+    }
+
+    function exporterCSV() {
+      if (allParticipants.length === 0) {
+        showToast("Aucun participant à exporter.", "error");
+        return;
+      }
+
+      const headers = ["ID Pass", "Nom", "Prénoms", "Genre", "Statut EMSP", "Filière", "Niveau", "Téléphone", "Résidence", "Présent Jour J", "Attentes", "Date Inscription"];
+      const rows = allParticipants.map(p => [
+        `"${p.id_pass || ''}"`,
+        `"${p.nom || ''}"`,
+        `"${p.prenoms || ''}"`,
+        `"${p.genre || ''}"`,
+        `"${p.statut || ''}"`,
+        `"${p.filiere || ''}"`,
+        `"${p.niveau || ''}"`,
+        `"${p.telephone || ''}"`,
+        `"${p.residence || ''}"`,
+        p.est_present ? "OUI" : "NON",
+        `"${(p.attentes || '').replace(/"/g, '""')}"`,
+        `"${p.created_at || ''}"`
+      ]);
+
+      const csvContent = "\uFEFF" + [headers.join(";"), ...rows.map(r => r.join(";"))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Inscriptions_MARHABA_2026_EMSP_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Export Excel (.csv) téléchargé !");
+    }
+
+    function ouvrirModalAjout() {
+      document.getElementById('modalAjout').classList.remove('hidden');
+    }
+
+    function fermerModalAjout() {
+      document.getElementById('modalAjout').classList.add('hidden');
+    }
+
+    async function enregistrerManuel(e) {
+      e.preventDefault();
+      const randomId = Math.floor(1000 + Math.random() * 9000);
+      const idPass = `MRHB-26-${randomId}`;
+
+      const participant = {
+        id_pass: idPass,
+        nom: document.getElementById('mNom').value.trim().toUpperCase(),
+        prenoms: document.getElementById('mPrenoms').value.trim(),
+        genre: document.getElementById('mGenre').value,
+        statut: document.getElementById('mStatut').value,
+        filiere: document.getElementById('mFiliere').value.trim() || 'Tronc commun',
+        niveau: 'Licence 1',
+        telephone: document.getElementById('mTelephone').value.trim(),
+        residence: 'Sur place',
+        est_present: true,
+        date_emargement: new Date().toISOString(),
+        created_at: new Date().toISOString()
+      };
+
+      const res = await MarhabaDB.add(participant);
+      if (res.alreadyExists) {
+        await MarhabaDB.updateCheckIn(res.participant.id_pass, true);
+        showToast(`Déjà inscrit (${res.participant.id_pass}) : émargé présent !`);
+      } else {
+        showToast(`Participant inscrit et émargé : ${idPass}`);
+      }
+      fermerModalAjout();
+      e.target.reset();
+      await chargerDonnees();
+    }
+
+    window.addEventListener('DOMContentLoaded', checkAuthOnLoad);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>MARHABA 2026 — Section AEEMCI EMSP Abidjan | Portail Officiel</title>
+  <meta name="description" content="Journée Officielle d'Accueil, d'Intégration et d'Orientation de la Section AEEMCI EMSP Abidjan. Thème : « De l'EMSP à l'emploi : Foi, Excellence et Réussite ». Samedi 12 Décembre 2026.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koumayaya72-del.github.io/marhaba-emsp-2026/">
+  <meta property="og:title" content="MARHABA 2026 — Section AEEMCI EMSP Abidjan">
+  <meta property="og:description" content="Samedi 12 Décembre 2026 dès 09H00 à l'EMSP Abidjan. Réservez votre Pass Participant officiel avec QR Code.">
+  <meta property="og:image" content="https://koumayaya72-del.github.io/marhaba-emsp-2026/affiche-marhaba-2026.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://koumayaya72-del.github.io/marhaba-emsp-2026/affiche-marhaba-2026.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="logo-aeemci.jpeg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+  <!-- QRCode.js & Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            emsp: {
+              navy: '#0B2545',
+              navyDeep: '#061529',
+              blue: '#133E87',
+              gold: '#F59E0B',
+              goldDark: '#D97706',
+              emerald: '#059669'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .bg-hero-grid {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 92% 8%, rgba(245, 158, 11, 0.08) 0px, transparent 45%),
+        radial-gradient(at 8% 85%, rgba(19, 62, 135, 0.08) 0px, transparent 45%),
+        radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .pro-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      color: #0f172a;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pro-input:focus {
+      outline: none;
+      border-color: #133E87;
+      box-shadow: 0 0 0 3px rgba(19, 62, 135, 0.12);
+    }
+
+    .card-surface {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 4px 20px -4px rgba(11, 37, 69, 0.06), 0 1px 3px rgba(11, 37, 69, 0.04);
+    }
+
+    .vip-badge {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 24px 48px -12px rgba(11, 37, 69, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .vip-badge::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #0B2545 0%, #133E87 55%, #F59E0B 100%);
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+
+    #map { z-index: 10; }
+
+    @media print {
+      header, #top-bar, #left-col-wrapper, #hero-meta-block, #countdown-bar,
+      #tabs-header, #form-tab-panel, #lookup-tab-panel, #axes, #programme,
+      #acces, #faq, footer, #mobile-sticky-cta, #toast, #pass-actions {
+        display: none !important;
+      }
+      body, main, section {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #pass-result-panel {
+        display: block !important;
+      }
+      #badgeCard {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin: 20px auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl transition-all duration-300 opacity-0 pointer-events-none translate-y-2 flex items-center gap-2.5 max-w-xs">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+    <span id="toast-msg">Opération réussie.</span>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 shadow-sm flex items-center justify-center group-hover:border-emsp-blue transition-colors">
+          <img src="logo-aeemci.jpeg" alt="AEEMCI" class="w-full h-full object-contain" onerror="this.style.display='none'">
+        </div>
+        <div class="leading-tight">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 font-display">AEEMCI · EMSP Abidjan</div>
+          <div class="text-base sm:text-lg font-black text-emsp-navy font-display tracking-tight">
+            MARHABA <span class="text-emsp-gold">2026</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </header>
+
+  <main id="top" class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- ABOVE-THE-FOLD HERO WORKSPACE (2 COLUMNS) -->
+    <!-- =================================================================== -->
+    <section class="bg-hero-grid pt-8 sm:pt-12 pb-14 sm:pb-20 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- LEFT COLUMN: POSTER + HOSTS + SOCIAL PROOF -->
+          <div id="left-col-wrapper" class="lg:col-span-5 space-y-5">
+            
+            <!-- Official Poster Card -->
+            <div class="card-surface rounded-2xl p-3 group">
+              <div class="relative rounded-xl overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox()">
+                <img src="affiche-marhaba-2026.jpg" alt="Affiche Officielle MARHABA 2026 — Section AEEMCI EMSP" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]">
+                <div class="absolute bottom-3 right-3 bg-slate-900/75 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+                  <i class="fa-solid fa-expand text-[10px] text-emsp-gold"></i>
+                  <span>Agrandir</span>
+                </div>
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between text-xs text-slate-500">
+                <span class="font-semibold text-slate-700 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Visuel Officiel 2026
+                </span>
+                <span class="font-mono text-[11px]">EMSP Abidjan</span>
+              </div>
+            </div>
+
+            <!-- Organisé par -->
+            <div class="card-surface rounded-2xl p-4 space-y-3">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-display">Organisé par</h3>
+
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <img src="logo-aeemci.jpeg" alt="AEEMCI" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-slate-200 shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                      <p class="text-xs font-bold text-slate-900 truncate">AEEMCI — Section EMSP</p>
+                      <i class="fa-solid fa-circle-check text-emerald-600 text-[11px]" title="Section Officielle"></i>
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate">Sous-Comité Treichville · SR Abidjan Sud</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Participant Social Proof -->
+            <div class="card-surface rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-users text-emsp-blue"></i>
+                  <span id="live-count-text">Inscriptions ouvertes</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  En direct
+                </span>
+              </div>
+
+              <div id="live-avatars" class="flex items-center -space-x-2 py-0.5">
+                <!-- Populated by JS -->
+              </div>
+
+              <p id="live-recent-names" class="text-[11px] text-slate-500 leading-relaxed">
+                Réservez votre Pass gratuit pour rejoindre les participants de l'édition 2026.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: TITLE, METAS, COUNTDOWN & REGISTRATION CARD -->
+          <div class="lg:col-span-7 space-y-5">
+            
+            <!-- Title & Theme Header -->
+            <div id="hero-meta-block" class="space-y-4">
+              <div>
+                <h1 class="text-3xl sm:text-5xl font-black text-emsp-navy font-display tracking-tight leading-[1.08]">
+                  Bienvenue à MARHABA <span class="text-emsp-gold">2026</span>
+                </h1>
+                <p class="mt-2.5 text-base sm:text-lg font-bold text-slate-800 italic font-display border-l-4 border-emsp-gold pl-3.5 py-0.5">
+                  « De l'EMSP à l'emploi : Foi, Excellence et Réussite »
+                </p>
+              </div>
+
+              <!-- Date & Venue Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <!-- Date Card -->
+                <div class="card-surface rounded-2xl p-3.5 flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl border border-slate-200 bg-white flex flex-col items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                    <span class="w-full bg-emsp-navy text-white text-[9px] font-black uppercase tracking-wider text-center py-0.5 leading-none">DÉC</span>
+                    <span class="text-lg font-black text-emsp-navy leading-none py-1 font-display">12</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">Samedi 12 Déc. 2026</p>
+                      <button onclick="downloadICS()" title="Ajouter à votre calendrier" class="text-[10px] font-bold text-emsp-blue bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded transition-colors shrink-0">
+                        <i class="fa-solid fa-calendar-plus mr-0.5"></i> Agenda
+                      </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5">À partir de 09H00 GMT</p>
+                  </div>
+                </div>
+
+                <!-- Venue Card -->
+                <div class="card-surface rounded-2xl p-3.5 flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl border border-amber-200 bg-amber-50 flex items-center justify-center shrink-0 text-emsp-goldDark">
+                    <i class="fa-solid fa-location-dot text-lg"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">EMSP Abidjan</p>
+                      <a href="#acces" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded transition-colors shrink-0">
+                        <i class="fa-solid fa-map-location-dot mr-0.5"></i> Plan
+                      </a>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium truncate mt-0.5">Km 4, Bd de Marseille · Treichville</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Countdown Banner -->
+            <div id="countdown-bar" class="rounded-2xl bg-gradient-to-r from-emsp-navy via-emsp-blue to-emsp-navy p-4 sm:p-5 text-white shadow-md border border-emsp-blue/40 relative overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                  Compte à rebours officiel
+                </span>
+                <span class="text-[11px] font-semibold bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
+                  Accès 100% Gratuit · Pass QR requis
+                </span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                <div class="bg-white/10 backdrop-blur-md rounded-xl py-2.5 border border-white/15">
+                  <div id="days" class="text-xl sm:text-2xl font-black font-mono leading-none">--</div>
+                  <div class="text-[10px] text-slate-300 font-medium mt-1">Jours</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl py-2.5 border border-white/15">
+                  <div id="hours" class="text-xl sm:text-2xl font-black font-mono leading-none">--</div>
+                  <div class="text-[10px] text-slate-300 font-medium mt-1">Heures</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl py-2.5 border border-white/15">
+                  <div id="minutes" class="text-xl sm:text-2xl font-black font-mono leading-none">--</div>
+                  <div class="text-[10px] text-slate-300 font-medium mt-1">Min</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-xl py-2.5 border border-white/15">
+                  <div id="seconds" class="text-xl sm:text-2xl font-black font-mono text-amber-300 leading-none">--</div>
+                  <div class="text-[10px] text-slate-300 font-medium mt-1">Sec</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRIMARY ACTION CARD (TABS: INSCRIPTION / RETROUVER MON PASS / BADGE) -->
+            <div id="inscription-card" class="card-surface rounded-2xl p-5 sm:p-7">
+              
+              <!-- Tabs Switcher -->
+              <div id="tabs-header" class="flex p-1 bg-slate-100 rounded-xl mb-5">
+                <button id="tab-btn-register" onclick="switchMainTab('register', false)" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-emsp-navy shadow-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-ticket text-emsp-goldDark"></i>
+                  <span>Obtenir mon Pass</span>
+                </button>
+                <button id="tab-btn-lookup" onclick="switchMainTab('lookup', false)" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <span>Retrouver mon Pass</span>
+                </button>
+              </div>
+
+              <!-- TAB 1: REGISTRATION FORM -->
+              <div id="form-tab-panel">
+                <div class="mb-5">
+                  <h2 class="text-lg sm:text-xl font-extrabold text-emsp-navy font-display">
+                    Réservez votre Pass Participant
+                  </h2>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Remplissez ces informations pour générer instantanément votre badge d'accès officiel avec QR Code.
+                  </p>
+                </div>
+
+                <form id="marhabaForm" onsubmit="soumettreInscription(event)" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="nom" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Nom de famille <span class="text-red-500">*</span>
+                      </label>
+                      <input type="text" id="nom" name="nom" required placeholder="Ex: KONE" class="pro-input">
+                    </div>
+
+                    <div>
+                      <label for="prenoms" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Prénoms <span class="text-red-500">*</span>
+                      </label>
+                      <input type="text" id="prenoms" name="prenoms" required placeholder="Ex: Ibrahim" class="pro-input">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Genre <span class="text-red-500">*</span>
+                      </span>
+                      <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center justify-center gap-2 h-[44px] bg-slate-50 rounded-[10px] border border-slate-200 cursor-pointer hover:border-emsp-blue transition-colors">
+                          <input type="radio" name="genre" value="Frère" checked class="accent-emsp-navy">
+                          <span class="text-sm font-semibold text-slate-800">Frère</span>
+                        </label>
+                        <label class="flex items-center justify-center gap-2 h-[44px] bg-slate-50 rounded-[10px] border border-slate-200 cursor-pointer hover:border-emsp-blue transition-colors">
+                          <input type="radio" name="genre" value="Sœur" class="accent-emsp-navy">
+                          <span class="text-sm font-semibold text-slate-800">Sœur</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="statut" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Statut à l'EMSP <span class="text-red-500">*</span>
+                      </label>
+                      <select id="statut" name="statut" required class="pro-input">
+                        <option value="Nouvel étudiant" selected>Nouvel étudiant (Rentrée 2026)</option>
+                        <option value="Ancien étudiant">Ancien étudiant EMSP</option>
+                        <option value="Auditeur / Stagiaire">Auditeur / Stagiaire</option>
+                        <option value="Alumni / Diplômé">Alumni / Diplômé</option>
+                        <option value="Invité extérieur">Invité d'une autre école</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="filiere" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Filière / Département
+                      </label>
+                      <select id="filiere" name="filiere" class="pro-input">
+                        <option value="Télécommunications & Réseaux" selected>Télécommunications & Réseaux</option>
+                        <option value="Poste & Services Financiers">Poste & Services Financiers</option>
+                        <option value="Management & Logistique">Management & Logistique</option>
+                        <option value="Informatique & Cybersécurité">Informatique & Cybersécurité</option>
+                        <option value="Administration & Gestion">Administration & Gestion</option>
+                        <option value="Autre spécialité">Autre spécialité</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="niveau" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Niveau d'études
+                      </label>
+                      <select id="niveau" name="niveau" class="pro-input">
+                        <option value="Licence 1" selected>Licence 1 (1ère Année)</option>
+                        <option value="Licence 2">Licence 2</option>
+                        <option value="Licence 3">Licence 3</option>
+                        <option value="Master 1">Master 1</option>
+                        <option value="Master 2">Master 2</option>
+                        <option value="Cycle Ingénieur">Cycle Ingénieur</option>
+                        <option value="Professionnel">Professionnel / Alumni</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="telephone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Numéro WhatsApp <span class="text-red-500">*</span>
+                      </label>
+                      <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-xs">+225</span>
+                        <input type="tel" id="telephone" name="telephone" required placeholder="07 00 00 00 00" class="pro-input pl-14 font-mono">
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="residence" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                        Lieu de résidence
+                      </label>
+                      <select id="residence" name="residence" class="pro-input">
+                        <option value="Sur le campus EMSP">Sur le campus EMSP</option>
+                        <option value="Hors campus (Treichville / Marcory)" selected>Hors campus (Treichville / Marcory)</option>
+                        <option value="Hors campus (Autre commune)">Hors campus (Autre commune)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="attentes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                      Question ou attente pour le panel ? (Optionnel)
+                    </label>
+                    <input type="text" id="attentes" name="attentes" placeholder="Ex: Conseils pour les stages, concilier foi et études..." class="pro-input">
+                  </div>
+
+                  <button type="submit" id="btnSubmit" class="w-full h-12 bg-emsp-navy hover:bg-emsp-blue text-white font-bold text-sm rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-qrcode text-emsp-gold"></i>
+                    <span>Générer Mon Pass Participant</span>
+                  </button>
+
+                  <p class="text-center text-[11px] text-slate-400">
+                    <i class="fa-solid fa-lock mr-1"></i> Données réservées exclusivement à l'organisation MARHABA 2026.
+                  </p>
+                </form>
+              </div>
+
+              <!-- TAB 2: LOOKUP EXISTING PASS -->
+              <div id="lookup-tab-panel" class="hidden py-2 space-y-4">
+                <div>
+                  <h2 class="text-lg font-extrabold text-emsp-navy font-display">Retrouver un Pass existant</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Saisissez votre numéro de téléphone ou votre code Pass (ex: <span class="font-mono">MRHB-26-XXXX</span>).
+                  </p>
+                </div>
+
+                <form onsubmit="chercherMonPass(event)" class="space-y-3">
+                  <input type="text" id="inputRecherchePass" required placeholder="0700000000 ou MRHB-26-XXXX" class="pro-input font-mono">
+                  <button type="submit" class="w-full h-11 bg-emsp-navy hover:bg-emsp-blue text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-emsp-gold"></i>
+                    <span>Afficher mon Pass</span>
+                  </button>
+                </form>
+                <div id="resultatRechercheMsg" class="hidden text-xs text-center p-2.5 rounded-lg"></div>
+              </div>
+
+              <!-- RESULT PANEL: VIP DIGITAL PASS -->
+              <div id="pass-result-panel" class="hidden space-y-5">
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-lg shrink-0"></i>
+                  <div class="text-xs">
+                    <div class="font-bold">Pass Officiel MARHABA 2026 confirmé !</div>
+                    <div class="text-emerald-700">Téléchargez l'image ci-dessous pour la présenter à l'accueil le 12 Décembre.</div>
+                  </div>
+                </div>
+
+                <!-- BADGE CARD -->
+                <div id="badgeCard" class="vip-badge rounded-2xl max-w-sm mx-auto p-6 text-slate-900">
+                  <div class="w-12 h-1.5 rounded-full bg-slate-200 mx-auto mb-5"></div>
+
+                  <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-lg bg-emsp-navy text-white flex items-center justify-center font-display font-black text-xs">
+                        AE
+                      </div>
+                      <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-display">AEEMCI · Section EMSP</div>
+                        <div class="text-xs font-black text-emsp-navy font-display">MARHABA 2026</div>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 font-mono">
+                      PASS OFFICIEL
+                    </span>
+                  </div>
+
+                  <div class="text-center space-y-1.5 mb-4">
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Participant</div>
+                    <div id="badgeNomPrenoms" class="text-xl font-black text-emsp-navy font-display leading-tight">
+                      NOM PRÉNOMS
+                    </div>
+                    <div id="badgeStatut" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-emsp-blue">
+                      Nouvel étudiant
+                    </div>
+                  </div>
+
+                  <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5 mb-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-500">Filière</span>
+                      <span id="badgeFiliere" class="font-bold text-slate-800 text-right">Télécoms</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-500">Niveau</span>
+                      <span id="badgeNiveau" class="font-bold text-slate-800">Licence 1</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-slate-500">Rendez-vous</span>
+                      <span class="font-bold text-slate-800">12 Déc. 2026 · 09H00</span>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="text-[10px] font-bold uppercase text-slate-400">Identifiant Unique</div>
+                      <div id="badgeIdPass" class="text-base font-mono font-black text-emsp-navy">MRHB-26-0000</div>
+                      <div class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-circle-check"></i> Accès validé
+                      </div>
+                    </div>
+                    <div id="badgeQrcode" class="bg-white p-1 rounded-lg border border-slate-100"></div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-slate-100 text-center text-[10px] text-slate-400 italic">
+                    « De l'EMSP à l'emploi : Foi, Excellence et Réussite »
+                  </div>
+                </div>
+
+                <!-- Actions on Pass -->
+                <div id="pass-actions" class="flex flex-wrap items-center justify-center gap-2.5">
+                  <button onclick="telechargerPassPNG()" class="px-4 py-2.5 rounded-xl bg-emsp-navy hover:bg-emsp-blue text-white font-bold text-xs shadow-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-download text-emsp-gold"></i>
+                    <span>Télécharger le Pass (PNG)</span>
+                  </button>
+
+                  <button onclick="partagerWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Partager WhatsApp</span>
+                  </button>
+
+                  <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Imprimer</span>
+                  </button>
+
+                  <button onclick="reinitialiserFormulaire()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-xs transition-all">
+                    Autre inscription
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LES 3 AXES DU THÈME -->
+    <!-- =================================================================== -->
+    <section id="axes" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-emsp-goldDark font-display">Vision & Objectifs</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-emsp-navy mt-1 font-display tracking-tight">
+            Les Trois Piliers de MARHABA 2026
+          </h2>
+          <p class="text-slate-500 text-sm mt-2">
+            Une journée pensée pour accompagner votre intégration à l'EMSP et préparer votre parcours professionnel.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 transition-colors space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-emsp-goldDark flex items-center justify-center text-xl">
+              <i class="fa-solid fa-moon"></i>
+            </div>
+            <h3 class="text-lg font-bold text-emsp-navy font-display">1. Foi & Identité</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Préserver ses valeurs spirituelles sur le campus et s'appuyer sur une fraternité bienveillante tout au long de l'année académique.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition-colors space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-emsp-blue flex items-center justify-center text-xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-lg font-bold text-emsp-navy font-display">2. Excellence Académique</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Profiter du mentorat des anciens, des méthodes de travail efficaces et des séances d'entraide pour réussir brillamment ses examens.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="text-lg font-bold text-emsp-navy font-display">3. Réussite & Emploi</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Échanger avec des professionnels et alumni des secteurs postal, télécoms, informatique et logistique pour préparer ses stages et son avenir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PROGRAMME OFFICIEL -->
+    <!-- =================================================================== -->
+    <section id="programme" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emsp-goldDark font-display">Agenda Officiel</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-emsp-navy mt-1 font-display tracking-tight">
+            Programme du Samedi 12 Décembre 2026
+          </h2>
+        </div>
+
+        <div class="card-surface rounded-2xl divide-y divide-slate-100 overflow-hidden">
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">08H30 – 09H00</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Accueil des participants & Émargement</h4>
+                <p class="text-xs text-slate-500">Contrôle des Pass QR Code, remise des badges et installation.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Hall EMSP</span>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-emsp-blue shrink-0">09H00 – 09H30</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Cérémonie d'ouverture & Invocations</h4>
+                <p class="text-xs text-slate-500">Récitation du Saint Coran et allocutions officielles d'ouverture.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Amphithéâtre</span>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50/50 border-l-4 border-emsp-gold">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emsp-navy text-white shrink-0">09H30 – 11H00</span>
+              <div>
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-emsp-goldDark mb-0.5">Conférence Principale</span>
+                <h4 class="font-extrabold text-emsp-navy text-sm sm:text-base">« De l'EMSP à l'emploi : Foi, Excellence et Réussite »</h4>
+                <p class="text-xs text-slate-600">Intervention d'experts et cadres diplômés du secteur postal et des télécoms.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold text-emsp-goldDark shrink-0">Plénière</span>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-emsp-blue shrink-0">11H00 – 12H15</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Panel Alumni & Questions-Réponses</h4>
+                <p class="text-xs text-slate-500">Conseils méthodologiques, stages, CV et intégration à la vie étudiante.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Interactif</span>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 shrink-0">12H15 – 13H45</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Prière de Dhouhr & Cocktail déjeunatoire fraternel</h4>
+                <p class="text-xs text-slate-500">Moment spirituel collectif suivi d'un repas offert et réseautage.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-emerald-600 shrink-0">Pause & Partage</span>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">13H45 – 15H00</span>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Présentation de la Section EMSP & Clôture</h4>
+                <p class="text-xs text-slate-500">Parrainage des nouveaux arrivants, kits d'accueil et photo de famille.</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Clôture 15H00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PLAN D'ACCÈS & LOCALISATION -->
+    <!-- =================================================================== -->
+    <section id="acces" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-xl mx-auto text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emsp-goldDark font-display">Plan d'Accès</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-emsp-navy mt-1 font-display tracking-tight">
+            Se Rendre à l'EMSP Abidjan
+          </h2>
+          <p class="text-slate-500 text-sm mt-1">
+            Km 4, Boulevard de Marseille · Zone 3, Treichville (Concession des Postes & Télécoms).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 card-surface rounded-2xl p-2.5">
+            <div id="map" class="w-full h-72 sm:h-96 rounded-xl overflow-hidden"></div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col justify-between gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-sm text-emsp-navy font-display flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-emsp-gold"></i>
+                <span>Adresse Exacte</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>École Multinationale Supérieure des Postes (EMSP)</strong><br>
+                Km 4, Boulevard de Marseille, Zone 3, Treichville, Abidjan (face à Barnabé / ancienne CI-Télécom).
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Ecole+Multinationale+Superieure+des+Postes+Abidjan" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-emsp-blue hover:underline pt-1">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Ouvrir l'itinéraire Google Maps</span>
+              </a>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="font-bold text-sm text-emsp-navy font-display flex items-center gap-2">
+                <i class="fa-solid fa-bus text-emsp-gold"></i>
+                <span>Transports</span>
+              </div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                <li>Lignes SOTRA passant par le Bd de Marseille / Zone 3</li>
+                <li>Wôrô-wôrô Treichville – Marcory – Koumassi</li>
+                <li>VTC & Taxis : indiquer « EMSP Zone 3 »</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-emsp-navy text-white space-y-2.5">
+              <div class="text-xs font-bold uppercase text-emsp-gold font-display">Comité d'Accueil</div>
+              <p class="text-xs text-slate-300">
+                Une équipe AEEMCI sera présente à l'entrée dès 08H30 pour vous guider.
+              </p>
+              <a href="https://wa.me/2250700000000?text=Salam%20Aleykoum%2C%20je%20souhaite%20des%20informations%20sur%20MARHABA%202026%20%C3%A0%20l'EMSP" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emsp-gold hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Contacter l'Organisation</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FAQ -->
+    <!-- =================================================================== -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emsp-goldDark font-display">Questions Fréquentes</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-emsp-navy mt-1 font-display tracking-tight">
+            Tout Savoir sur MARHABA 2026
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="card-surface rounded-2xl p-5 cursor-pointer">
+            <summary class="flex items-center justify-between font-bold text-sm text-slate-900 list-none">
+              <span>L'inscription et la participation sont-elles gratuites ?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-slate-400 transition-transform duration-200"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+              Oui, l'accès est <strong>100% gratuit</strong>. Le Pass numérique donne droit à la conférence, au panel d'orientation, au kit d'accueil et au cocktail déjeunatoire fraternel.
+            </p>
+          </details>
+
+          <details class="card-surface rounded-2xl p-5 cursor-pointer">
+            <summary class="flex items-center justify-between font-bold text-sm text-slate-900 list-none">
+              <span>Qui peut participer à cette journée ?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-slate-400 transition-transform duration-200"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+              Tous les nouveaux et anciens étudiants de l'EMSP, auditeurs, stagiaires, alumni ainsi que les frères et sœurs invités d'autres établissements.
+            </p>
+          </details>
+
+          <details class="card-surface rounded-2xl p-5 cursor-pointer">
+            <summary class="flex items-center justify-between font-bold text-sm text-slate-900 list-none">
+              <span>Comment présenter mon Pass le jour J ?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron text-xs text-slate-400 transition-transform duration-200"></i>
+            </summary>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+              Téléchargez l'image PNG de votre Pass directement sur votre téléphone ou retrouvez-le à tout moment via l'onglet <strong>« Retrouver mon Pass »</strong> avec votre numéro WhatsApp.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-emsp-navyDeep text-slate-400 py-10 border-t border-emsp-navy pb-24 md:pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white p-1 shrink-0">
+            <img src="logo-aeemci.jpeg" alt="AEEMCI" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <div class="text-sm font-extrabold text-white font-display">AEEMCI · SECTION EMSP ABIDJAN</div>
+            <div class="text-xs text-emsp-gold italic">« AEEMCI, pour une identité islamique ! »</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs">
+          <a href="#axes" class="hover:text-white transition-colors">Thème</a>
+          <a href="#programme" class="hover:text-white transition-colors">Programme</a>
+          <a href="#acces" class="hover:text-white transition-colors">Accès EMSP</a>
+          <a href="admin.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-emsp-gold font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-lock text-[10px]"></i>
+            <span>Espace Organisateur</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>© 2026 Section AEEMCI EMSP Abidjan · Sous-Comité de Treichville</span>
+        <span>Samedi 12 Décembre 2026 · 09H00 GMT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY CTA BAR -->
+  <div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg">
+    <div class="min-w-0">
+      <div class="text-xs font-extrabold text-emsp-navy font-display truncate">MARHABA 2026</div>
+      <div class="text-[10px] text-slate-500 truncate">12 Déc. 2026 · Pass Gratuit</div>
+    </div>
+    <a href="#inscription-card" onclick="switchMainTab('register', false)" class="px-4 py-2 rounded-xl bg-emsp-navy text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
+      <i class="fa-solid fa-ticket text-emsp-gold"></i>
+      <span>Mon Pass</span>
+    </a>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR OFFICIAL POSTER -->
+  <div id="posterLightbox" onclick="closeLightbox()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="relative max-w-lg w-full" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-emsp-gold text-sm font-bold flex items-center gap-1.5">
+        <span>Fermer</span>
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img src="affiche-marhaba-2026.jpg" alt="Affiche Officielle MARHABA 2026" class="w-full h-auto rounded-2xl shadow-2xl border border-white/20">
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="supabase.js"></script>
+  <script>
+    let currentParticipant = null;
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const msgEl = document.getElementById('toast-msg');
+
+      msgEl.innerText = message;
+      icon.className = type === 'error'
+        ? 'fa-solid fa-circle-exclamation text-amber-400 text-sm'
+        : 'fa-solid fa-circle-check text-emerald-400 text-sm';
+
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 3500);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openLightbox() {
+      document.getElementById('posterLightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('posterLightbox').classList.add('hidden');
+    }
+
+    // Tabs management
+    function switchMainTab(tabName, scrollToCard = false) {
+      const formPanel = document.getElementById('form-tab-panel');
+      const lookupPanel = document.getElementById('lookup-tab-panel');
+      const resultPanel = document.getElementById('pass-result-panel');
+      const tabsHeader = document.getElementById('tabs-header');
+      const btnReg = document.getElementById('tab-btn-register');
+      const btnLook = document.getElementById('tab-btn-lookup');
+
+      resultPanel.classList.add('hidden');
+      tabsHeader.classList.remove('hidden');
+
+      if (tabName === 'register') {
+        formPanel.classList.remove('hidden');
+        lookupPanel.classList.add('hidden');
+        btnReg.className = "flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-emsp-navy shadow-sm flex items-center justify-center gap-2";
+        btnLook.className = "flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2";
+      } else {
+        formPanel.classList.add('hidden');
+        lookupPanel.classList.remove('hidden');
+        btnLook.className = "flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-emsp-navy shadow-sm flex items-center justify-center gap-2";
+        btnReg.className = "flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2";
+        setTimeout(() => document.getElementById('inputRecherchePass').focus(), 100);
+      }
+
+      if (scrollToCard) {
+        document.getElementById('inscription-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Countdown
+    function initCountdown() {
+      const eventDate = new Date("2026-12-12T09:00:00").getTime();
+      function update() {
+        const now = Date.now();
+        const diff = eventDate - now;
+        if (diff <= 0) {
+          ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).innerText = '00');
+          return;
+        }
+        document.getElementById('days').innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('hours').innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Leaflet Map centered on EMSP Abidjan (Treichville Zone 3, Km 4 Bd de Marseille)
+    function initMap() {
+      const lat = 5.3018, lng = -3.9985;
+      const map = L.map('map', { scrollWheelZoom: false }).setView([lat, lng], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+      L.marker([lat, lng]).addTo(map).bindPopup(
+        `<div style="font-family:Inter,sans-serif;line-height:1.4">
+          <strong style="color:#0B2545;">EMSP Abidjan</strong><br>
+          <span style="font-size:11px;color:#D97706;font-weight:700;">MARHABA 2026 · 12 Décembre</span><br>
+          <span style="font-size:11px;color:#64748b;">Km 4, Bd de Marseille, Treichville</span>
+        </div>`
+      ).openPopup();
+    }
+
+    // Live participant social proof
+    async function loadLiveParticipants() {
+      try {
+        const list = await MarhabaDB.getAll();
+        const countEl = document.getElementById('live-count-text');
+        const avatarsEl = document.getElementById('live-avatars');
+        const namesEl = document.getElementById('live-recent-names');
+
+        const count = list.length;
+        if (count === 0) {
+          countEl.innerText = "Inscriptions ouvertes";
+          avatarsEl.innerHTML = `<span class="text-[11px] font-semibold text-slate-500">Soyez le premier à réserver votre Pass !</span>`;
+          return;
+        }
+
+        countEl.innerText = `${count} Participant${count > 1 ? 's' : ''} inscrit${count > 1 ? 's' : ''}`;
+
+        const palette = ['bg-emsp-navy', 'bg-emsp-blue', 'bg-amber-600', 'bg-emerald-600', 'bg-slate-700'];
+        const recent = list.slice(0, 5);
+        avatarsEl.innerHTML = recent.map((p, idx) => {
+          const initials = ((p.prenoms || 'A')[0] + (p.nom || 'E')[0]).toUpperCase();
+          return `<div class="w-8 h-8 rounded-full ${palette[idx % palette.length]} text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-sm">${initials}</div>`;
+        }).join('') + (count > 5 ? `<div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold flex items-center justify-center border-2 border-white">+${count - 5}</div>` : '');
+
+        const previewNames = list.slice(0, 3).map(p => `${p.prenoms} ${p.nom}`).join(', ');
+        namesEl.innerText = count > 3
+          ? `${previewNames} et ${count - 3} autre(s) étudiant(s) déjà inscrits.`
+          : `${previewNames} ${count > 1 ? 'sont déjà inscrits' : 'est déjà inscrit(e)'}.`;
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    // Form submission
+    async function soumettreInscription(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('btnSubmit');
+
+      const phoneRaw = (form.telephone.value || '').trim();
+      const phoneDigits = phoneRaw.replace(/[^\d]/g, '');
+      if (phoneDigits.length < 8) {
+        showToast("Veuillez saisir un numéro de téléphone valide.", "error");
+        form.telephone.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Génération du Pass...</span>`;
+
+      const randomId = Math.floor(1000 + Math.random() * 9000);
+      const idPass = `MRHB-26-${randomId}`;
+
+      const formData = new FormData(form);
+      const participant = {
+        id_pass: idPass,
+        nom: (formData.get('nom') || '').trim().toUpperCase(),
+        prenoms: (formData.get('prenoms') || '').trim(),
+        genre: formData.get('genre') || 'Frère',
+        statut: formData.get('statut') || 'Nouvel étudiant',
+        filiere: formData.get('filiere') || 'Télécommunications & Réseaux',
+        niveau: formData.get('niveau') || 'Licence 1',
+        telephone: phoneRaw,
+        residence: formData.get('residence') || 'Hors campus',
+        attentes: (formData.get('attentes') || '').trim(),
+        est_present: false,
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await MarhabaDB.add(participant);
+        afficherBadge(res.participant);
+        await loadLiveParticipants();
+
+        if (res.alreadyExists) {
+          showToast("Numéro déjà inscrit : voici votre Pass existant !", "success");
+        } else {
+          showToast("Pass MARHABA 2026 généré avec succès !");
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Erreur lors de l'enregistrement. Réessayez.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-qrcode text-emsp-gold"></i> <span>Générer Mon Pass Participant</span>`;
+      }
+    }
+
+    // Display generated badge
+    function afficherBadge(p) {
+      currentParticipant = p;
+      document.getElementById('badgeNomPrenoms').innerText = `${p.nom} ${p.prenoms}`;
+      document.getElementById('badgeStatut').innerText = p.statut;
+      document.getElementById('badgeFiliere').innerText = p.filiere || 'Tronc commun';
+      document.getElementById('badgeNiveau').innerText = p.niveau || 'Étudiant';
+      document.getElementById('badgeIdPass').innerText = p.id_pass;
+
+      const qrContainer = document.getElementById('badgeQrcode');
+      qrContainer.innerHTML = '';
+      new QRCode(qrContainer, {
+        text: `MARHABA2026|${p.id_pass}|${p.nom} ${p.prenoms}|${p.telephone}`,
+        width: 84,
+        height: 84,
+        colorDark: "#0B2545",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      document.getElementById('tabs-header').classList.add('hidden');
+      document.getElementById('form-tab-panel').classList.add('hidden');
+      document.getElementById('lookup-tab-panel').classList.add('hidden');
+      document.getElementById('pass-result-panel').classList.remove('hidden');
+    }
+
+    // Offline-safe high-DPI PNG Pass Renderer (zero CORS taint on file://)
+    function telechargerPassPNG() {
+      if (!currentParticipant) return;
+      const p = currentParticipant;
+      const qrCanvas = document.querySelector('#badgeQrcode canvas');
+
+      const w = 900, h = 1180;
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      // White card background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      // Top Navy & Gold gradient bar
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, '#0B2545');
+      grad.addColorStop(0.6, '#133E87');
+      grad.addColorStop(1, '#F59E0B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, 18);
+
+      // Header block
+      ctx.fillStyle = '#0B2545';
+      ctx.fillRect(0, 18, w, 190);
+
+      ctx.fillStyle = '#F59E0B';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('AEEMCI · SECTION EMSP ABIDJAN', 60, 82);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 48px sans-serif';
+      ctx.fillText('PASS OFFICIEL MARHABA 2026', 60, 146);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'italic 22px sans-serif';
+      ctx.fillText('« De l\'EMSP à l\'emploi : Foi, Excellence et Réussite »', 60, 184);
+
+      // Participant Name
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PARTICIPANT OFFICIEL', w / 2, 285);
+
+      ctx.fillStyle = '#0B2545';
+      ctx.font = '900 44px sans-serif';
+      ctx.fillText(`${p.nom} ${p.prenoms}`, w / 2, 345, w - 100);
+
+      // Status Pill
+      ctx.fillStyle = '#eff6ff';
+      ctx.fillRect(w / 2 - 180, 372, 360, 48);
+      ctx.fillStyle = '#133E87';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText(p.statut, w / 2, 404);
+
+      // Details Box
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(60, 455, w - 120, 210);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(60, 455, w - 120, 210);
+
+      const details = [
+        ['Filière :', p.filiere || 'Tronc commun'],
+        ['Niveau :', p.niveau || 'Étudiant'],
+        ['Date & Heure :', 'Samedi 12 Décembre 2026 · 09H00 GMT'],
+        ['Lieu :', 'Campus EMSP Abidjan (Treichville Zone 3)']
+      ];
+      details.forEach(([label, val], i) => {
+        const y = 505 + i * 42;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 22px sans-serif';
+        ctx.fillText(label, 90, y);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(val, 270, y, w - 350);
+      });
+
+      // QR Code & Pass ID container
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeRect(60, 705, w - 120, 320);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('IDENTIFIANT PASS', 100, 775);
+
+      ctx.fillStyle = '#0B2545';
+      ctx.font = 'bold 46px monospace';
+      ctx.fillText(p.id_pass, 100, 835);
+
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('✓ Accès gratuit validé', 100, 895);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Présentez ce QR Code à l\'accueil', 100, 955);
+
+      if (qrCanvas) {
+        ctx.drawImage(qrCanvas, w - 340, 745, 240, 240);
+      }
+
+      // Footer
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('AEEMCI · Sous-Comité Treichville · SR Abidjan Sud · 50enaire', w / 2, 1110);
+
+      const a = document.createElement('a');
+      a.download = `Pass-MARHABA-2026-${p.nom}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast("Pass téléchargé en PNG haute définition !");
+    }
+
+    // Calendar .ics download
+    function downloadICS() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//AEEMCI EMSP//MARHABA 2026//FR",
+        "BEGIN:VEVENT",
+        "UID:marhaba-2026-emsp@aeemci.ci",
+        "DTSTAMP:20261201T090000Z",
+        "DTSTART:20261212T090000Z",
+        "DTEND:20261212T150000Z",
+        "SUMMARY:MARHABA 2026 — Section AEEMCI EMSP Abidjan",
+        "DESCRIPTION:Journée d'Accueil et d'Intégration. Thème : « De l'EMSP à l'emploi : Foi, Excellence et Réussite ».",
+        "LOCATION:École Multinationale Supérieure des Postes (EMSP), Km 4 Bd de Marseille, Zone 3 Treichville, Abidjan",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "MARHABA-2026-EMSP.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Événement ajouté au fichier calendrier (.ics) !");
+    }
+
+    function partagerWhatsApp() {
+      if (!currentParticipant) return;
+      const msg = `Salam Aleykoum ! J'ai réservé mon Pass officiel pour *MARHABA 2026* de la Section AEEMCI EMSP Abidjan !\n\n` +
+        `📅 *Date :* Samedi 12 Décembre 2026 dès 09H00\n` +
+        `📍 *Lieu :* EMSP Abidjan (Treichville Zone 3)\n` +
+        `💡 *Thème :* « De l'EMSP à l'emploi : Foi, Excellence et Réussite »\n` +
+        `🎟️ *Mon Pass ID :* ${currentParticipant.id_pass}\n\n` +
+        `Inscris-toi gratuitement ici : ${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function reinitialiserFormulaire() {
+      document.getElementById('marhabaForm').reset();
+      switchMainTab('register', false);
+    }
+
+    async function chercherMonPass(e) {
+      e.preventDefault();
+      const q = document.getElementById('inputRecherchePass').value.trim();
+      const msgBox = document.getElementById('resultatRechercheMsg');
+      if (!q) return;
+
+      const found = await MarhabaDB.findByQuery(q);
+      if (found) {
+        msgBox.classList.add('hidden');
+        afficherBadge(found);
+        showToast("Pass retrouvé avec succès !");
+      } else {
+        msgBox.className = "text-xs text-center p-2.5 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msgBox.innerText = "Aucun Pass trouvé pour ce numéro ou identifiant.";
+        msgBox.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCountdown();
+      initMap();
+      loadLiveParticipants();
+    });
+  </script>
+</body>
+</html>
