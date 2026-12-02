@@ -5,7 +5,7 @@
  */
 
 const SUPABASE_URL = "https://zyqbbjatlgzeczmsmtvf.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5cWJiamF0bGd6ZWN6bXNtdHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMTYzMDgsImV4cCI6MjExMTc5MjMwOH0.orMIW3PkpWo5NoXPcsxLWhFS99ByltNceI6-K3lOsJs";
+const SUPABASE_ANON_KEY = "sb_publishable_GF4wSQJPoNSloti-qhpGNw_oPm2C0KA";
 const SUPABASE_MARHABA_TABLE = "marhaba_emsp_2026";
 const LOCAL_STORAGE_KEY = "marhaba_emsp_inscriptions_2026";
 
