@@ -334,8 +334,30 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filière</label>
-            <input type="text" id="mFiliere" placeholder="Ex: Télécoms" class="pro-input-sm w-full">
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filière EMSP</label>
+            <select id="mFiliere" class="pro-input-sm w-full">
+              <optgroup label="FS-MENUM — Licences">
+                <option value="Tronc commun FS-MENUM (L1 / L2)" selected>Tronc commun FS-MENUM</option>
+                <option value="LNUM — Logistique et Numérique">LNUM — Logistique &amp; Numérique</option>
+                <option value="FDIG — Finance Digitale">FDIG — Finance Digitale</option>
+                <option value="MDIG — Marketing Digital">MDIG — Marketing Digital</option>
+                <option value="DSER — Digitalisation des Services">DSER — Digitalisation Services</option>
+                <option value="GARE — Gestion des Activités Régulées de l'Économie">GARE — Activités Régulées</option>
+              </optgroup>
+              <optgroup label="FS-MENUM — Masters">
+                <option value="LECO — Logistique et E-Commerce">LECO — Logistique &amp; E-Commerce</option>
+                <option value="MFER — Finance et Management des Entreprises de Réseaux">MFER — Finance &amp; Réseaux</option>
+                <option value="MDEB — Marketing Digital et E-Business">MDEB — Marketing &amp; E-Business</option>
+                <option value="TNOR — Transformation Numérique des Organisations">TNOR — Transformation Numérique</option>
+              </optgroup>
+              <optgroup label="FSP / FCP &amp; Mastère">
+                <option value="ADM — Administrateur des Postes &amp; Services Financiers">ADM — Administrateur Postes</option>
+                <option value="INP — Inspecteur des Postes &amp; Services Financiers">INP — Inspecteur Postes</option>
+                <option value="CTR — Contrôleur des Postes &amp; Services Financiers">CTR — Contrôleur Postes</option>
+                <option value="MS-RegNUM — Régulation du Numérique">MS-RegNUM — Régulation Numérique</option>
+                <option value="Autre filière / Invité extérieur">Autre filière / Invité</option>
+              </optgroup>
+            </select>
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Téléphone *</label>

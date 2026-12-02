@@ -409,30 +409,49 @@
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                       <label for="filiere" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Filière / Département
+                        Filière / Spécialité EMSP
                       </label>
                       <select id="filiere" name="filiere" class="pro-input">
-                        <option value="Télécommunications & Réseaux" selected>Télécommunications & Réseaux</option>
-                        <option value="Poste & Services Financiers">Poste & Services Financiers</option>
-                        <option value="Management & Logistique">Management & Logistique</option>
-                        <option value="Informatique & Cybersécurité">Informatique & Cybersécurité</option>
-                        <option value="Administration & Gestion">Administration & Gestion</option>
-                        <option value="Autre spécialité">Autre spécialité</option>
+                        <optgroup label="FS-MENUM — Tronc commun &amp; Licences">
+                          <option value="Tronc commun FS-MENUM (L1 / L2)" selected>Tronc commun FS-MENUM (L1 / L2)</option>
+                          <option value="LNUM — Logistique et Numérique">LNUM — Logistique et Numérique</option>
+                          <option value="FDIG — Finance Digitale">FDIG — Finance Digitale</option>
+                          <option value="MDIG — Marketing Digital">MDIG — Marketing Digital</option>
+                          <option value="DSER — Digitalisation des Services">DSER — Digitalisation des Services</option>
+                          <option value="GARE — Gestion des Activités Régulées de l'Économie">GARE — Gestion des Activités Régulées de l'Économie</option>
+                        </optgroup>
+                        <optgroup label="FS-MENUM — Masters Professionnels">
+                          <option value="LECO — Logistique et E-Commerce">LECO — Logistique et E-Commerce</option>
+                          <option value="MFER — Finance et Management des Entreprises de Réseaux">MFER — Finance &amp; Entreprises de Réseaux</option>
+                          <option value="MDEB — Marketing Digital et E-Business">MDEB — Marketing Digital et E-Business</option>
+                          <option value="TNOR — Transformation Numérique des Organisations">TNOR — Transformation Numérique</option>
+                        </optgroup>
+                        <optgroup label="Formations Supérieures Postales (FSP / FCP)">
+                          <option value="ADM — Administrateur des Postes &amp; Services Financiers">ADM — Administrateur des Postes</option>
+                          <option value="INP — Inspecteur des Postes &amp; Services Financiers">INP — Inspecteur des Postes</option>
+                          <option value="CTR — Contrôleur des Postes &amp; Services Financiers">CTR — Contrôleur des Postes</option>
+                        </optgroup>
+                        <optgroup label="Mastère Spécialisé &amp; Autres">
+                          <option value="MS-RegNUM — Régulation du Numérique">MS-RegNUM — Régulation du Numérique</option>
+                          <option value="Formation Continue / Auditeur (FCQ)">Formation Continue / Auditeur (FCQ)</option>
+                          <option value="Autre filière / Invité extérieur">Autre filière / Invité extérieur</option>
+                        </optgroup>
                       </select>
                     </div>
 
                     <div>
                       <label for="niveau" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Niveau d'études
+                        Niveau / Cycle
                       </label>
                       <select id="niveau" name="niveau" class="pro-input">
                         <option value="Licence 1" selected>Licence 1 (1ère Année)</option>
                         <option value="Licence 2">Licence 2</option>
-                        <option value="Licence 3">Licence 3</option>
+                        <option value="Licence 3">Licence 3 (Spécialité)</option>
                         <option value="Master 1">Master 1</option>
                         <option value="Master 2">Master 2</option>
-                        <option value="Cycle Ingénieur">Cycle Ingénieur</option>
-                        <option value="Professionnel">Professionnel / Alumni</option>
+                        <option value="Mastère Spécialisé">Mastère Spécialisé (MS)</option>
+                        <option value="Cycle FSP / FCP">Cycle Postal FSP / FCP (CTR · INP · ADM)</option>
+                        <option value="Professionnel / Alumni">Professionnel / Alumni</option>
                       </select>
                     </div>
                   </div>
@@ -639,7 +658,7 @@
             </div>
             <h3 class="text-lg font-bold text-emsp-navy font-display">3. Réussite & Emploi</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
-              Échanger avec des professionnels et alumni des secteurs postal, télécoms, informatique et logistique pour préparer ses stages et son avenir.
+              Échanger avec des professionnels et alumni des secteurs postal, économie numérique, finance digitale, e-commerce, logistique et régulation pour préparer ses stages et son avenir.
             </p>
           </div>
         </div>
@@ -1055,7 +1074,7 @@
         prenoms: (formData.get('prenoms') || '').trim(),
         genre: formData.get('genre') || 'Frère',
         statut: formData.get('statut') || 'Nouvel étudiant',
-        filiere: formData.get('filiere') || 'Télécommunications & Réseaux',
+        filiere: formData.get('filiere') || 'Tronc commun FS-MENUM (L1 / L2)',
         niveau: formData.get('niveau') || 'Licence 1',
         telephone: phoneRaw,
         residence: formData.get('residence') || 'Hors campus',
