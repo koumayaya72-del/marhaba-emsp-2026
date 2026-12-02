@@ -35,7 +35,7 @@ Pour accéder au tableau de bord du Secrétariat Général et de la commission d
 Le site fonctionne immédiatement **à 100% en local et hors-ligne** grâce au cache du navigateur (`localStorage`).
 
 Pour centraliser toutes les inscriptions des étudiants sur votre projet Cloud Supabase :
-1. Connectez-vous sur votre tableau de bord Supabase : [dashboard.supabase.com](https://supabase.com/dashboard/project/iktoigkruredsudprndu)
+1. Connectez-vous sur votre tableau de bord Supabase : [dashboard.supabase.com](https://supabase.com/dashboard/project/zyqbbjatlgzeczmsmtvf)
 2. Cliquez sur **SQL Editor** dans le menu de gauche (icône `>_`).
 3. Ouvrez le fichier **`schema.sql`**, copiez le code et collez-le.
 4. Cliquez sur **« Run »**. La table `marhaba_emsp_2026` est prête !

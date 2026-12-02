@@ -41,3 +41,7 @@ CREATE POLICY "Inscription publique autorisee" ON public.marhaba_emsp_2026
 -- Politique de mise à jour : Utilisée pour l'émargement et la validation
 CREATE POLICY "Mise a jour pour emargement" ON public.marhaba_emsp_2026
     FOR UPDATE USING (true);
+
+-- Politique de suppression : Utilisée depuis l'espace admin
+CREATE POLICY "Suppression autorisee" ON public.marhaba_emsp_2026
+    FOR DELETE USING (true);
