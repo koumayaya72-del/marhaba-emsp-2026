@@ -89,11 +89,18 @@
       height: 44px;
       padding: 0 14px;
       font-size: 14px;
+      line-height: 1.4;
       border-radius: 10px;
       border: 1px solid #e2e8f0;
       background-color: #ffffff;
       color: #0f172a;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select.pro-input {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      padding-right: 28px;
     }
     .pro-input:focus {
       outline: none;
@@ -159,11 +166,12 @@
 
   <!-- STICKY NAVBAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="h-[3px] w-full bg-gradient-to-r from-emsp-navy via-emsp-blue to-emsp-gold"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
       
       <!-- Brand -->
       <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 shadow-sm flex items-center justify-center group-hover:border-emsp-blue transition-colors">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200 p-1 shadow-sm flex items-center justify-center group-hover:border-emsp-blue transition-colors">
           <img src="logo-aeemci.jpeg" alt="AEEMCI" class="w-full h-full object-contain" onerror="this.style.display='none'">
         </div>
         <div class="leading-tight">
@@ -173,6 +181,12 @@
           </div>
         </div>
       </a>
+
+      <!-- Subtle Event Metadata (Right) -->
+      <div class="hidden sm:flex items-center gap-2.5 text-xs font-semibold text-slate-500">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Samedi 12 Décembre 2026 · Campus EMSP</span>
+      </div>
 
     </div>
   </header>
@@ -186,8 +200,8 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
-          <!-- LEFT COLUMN: POSTER + HOSTS + SOCIAL PROOF -->
-          <div id="left-col-wrapper" class="lg:col-span-5 space-y-5">
+          <!-- LEFT COLUMN: POSTER + HOSTS + SOCIAL PROOF (Sticky on Desktop) -->
+          <div id="left-col-wrapper" class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
             
             <!-- Official Poster Card -->
             <div class="card-surface rounded-2xl p-3 group">
@@ -255,7 +269,7 @@
             <!-- Title & Theme Header -->
             <div id="hero-meta-block" class="space-y-4">
               <div>
-                <h1 class="text-3xl sm:text-5xl font-black text-emsp-navy font-display tracking-tight leading-[1.08]">
+                <h1 class="text-3xl sm:text-4xl xl:text-[42px] font-black text-emsp-navy font-display tracking-tight leading-[1.1]">
                   Bienvenue à MARHABA <span class="text-emsp-gold">2026</span>
                 </h1>
                 <p class="mt-2.5 text-base sm:text-lg font-bold text-slate-800 italic font-display border-l-4 border-emsp-gold pl-3.5 py-0.5">
@@ -272,13 +286,13 @@
                     <span class="text-lg font-black text-emsp-navy leading-none py-1 font-display">12</span>
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">Samedi 12 Déc. 2026</p>
+                    <p class="text-[13px] sm:text-sm font-bold text-slate-900 whitespace-nowrap">Samedi 12 Déc. 2026</p>
+                    <div class="flex items-center justify-between gap-2 mt-1">
+                      <span class="text-[11px] text-slate-500 font-medium">Dès 09H00 GMT</span>
                       <button onclick="downloadICS()" title="Ajouter à votre calendrier" class="text-[10px] font-bold text-emsp-blue bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded transition-colors shrink-0">
                         <i class="fa-solid fa-calendar-plus mr-0.5"></i> Agenda
                       </button>
                     </div>
-                    <p class="text-[11px] text-slate-500 font-medium mt-0.5">À partir de 09H00 GMT</p>
                   </div>
                 </div>
 
@@ -289,12 +303,12 @@
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                      <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">EMSP Abidjan</p>
+                      <p class="text-[13px] sm:text-sm font-bold text-slate-900 truncate">EMSP Abidjan</p>
                       <a href="#acces" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded transition-colors shrink-0">
                         <i class="fa-solid fa-map-location-dot mr-0.5"></i> Plan
                       </a>
                     </div>
-                    <p class="text-[11px] text-slate-500 font-medium truncate mt-0.5">Km 4, Bd de Marseille · Treichville</p>
+                    <p class="text-[11px] text-slate-500 font-medium truncate mt-1">Km 4, Bd de Marseille · Zone 3</p>
                   </div>
                 </div>
               </div>
@@ -337,11 +351,11 @@
               
               <!-- Tabs Switcher -->
               <div id="tabs-header" class="flex p-1 bg-slate-100 rounded-xl mb-5">
-                <button id="tab-btn-register" onclick="switchMainTab('register', false)" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-emsp-navy shadow-sm flex items-center justify-center gap-2">
+                <button id="tab-btn-register" onclick="switchMainTab('register', false)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-lg text-[11px] sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-emsp-navy shadow-sm flex items-center justify-center gap-1.5 sm:gap-2">
                   <i class="fa-solid fa-ticket text-emsp-goldDark"></i>
                   <span>Obtenir mon Pass</span>
                 </button>
-                <button id="tab-btn-lookup" onclick="switchMainTab('lookup', false)" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                <button id="tab-btn-lookup" onclick="switchMainTab('lookup', false)" class="flex-1 py-2 px-2.5 sm:px-3 rounded-lg text-[11px] sm:text-sm font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 sm:gap-2">
                   <i class="fa-solid fa-magnifying-glass"></i>
                   <span>Retrouver mon Pass</span>
                 </button>
@@ -413,7 +427,7 @@
                       </label>
                       <select id="filiere" name="filiere" class="pro-input">
                         <optgroup label="FS-MENUM — Tronc commun &amp; Licences">
-                          <option value="Tronc commun FS-MENUM (L1 / L2)" selected>Tronc commun FS-MENUM (L1 / L2)</option>
+                          <option value="Tronc commun FS-MENUM (L1 / L2)" selected>Tronc commun FS-MENUM</option>
                           <option value="LNUM — Logistique et Numérique">LNUM — Logistique et Numérique</option>
                           <option value="FDIG — Finance Digitale">FDIG — Finance Digitale</option>
                           <option value="MDIG — Marketing Digital">MDIG — Marketing Digital</option>
@@ -678,71 +692,89 @@
         </div>
 
         <div class="card-surface rounded-2xl divide-y divide-slate-100 overflow-hidden">
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">08H30 – 09H00</span>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">08H30 – 09H00</span>
+                <span class="sm:hidden text-[11px] font-semibold text-slate-400">Hall EMSP</span>
+              </div>
               <div>
-                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Accueil des participants & Émargement</h4>
-                <p class="text-xs text-slate-500">Contrôle des Pass QR Code, remise des badges et installation.</p>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Accueil des participants &amp; Émargement</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Contrôle des Pass QR Code, remise des badges et installation.</p>
               </div>
             </div>
-            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Hall EMSP</span>
+            <span class="hidden sm:inline text-[11px] font-semibold text-slate-400 shrink-0">Hall EMSP</span>
           </div>
 
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-emsp-blue shrink-0">09H00 – 09H30</span>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-emsp-blue">09H00 – 09H30</span>
+                <span class="sm:hidden text-[11px] font-semibold text-slate-400">Amphithéâtre</span>
+              </div>
               <div>
-                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Cérémonie d'ouverture & Invocations</h4>
-                <p class="text-xs text-slate-500">Récitation du Saint Coran et allocutions officielles d'ouverture.</p>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Cérémonie d'ouverture &amp; Invocations</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Récitation du Saint Coran et allocutions officielles d'ouverture.</p>
               </div>
             </div>
-            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Amphithéâtre</span>
+            <span class="hidden sm:inline text-[11px] font-semibold text-slate-400 shrink-0">Amphithéâtre</span>
           </div>
 
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50/50 border-l-4 border-emsp-gold">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emsp-navy text-white shrink-0">09H30 – 11H00</span>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 bg-amber-50/50 border-l-4 border-emsp-gold">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emsp-navy text-white">09H30 – 11H00</span>
+                <span class="sm:hidden text-[11px] font-bold text-emsp-goldDark">Plénière</span>
+              </div>
               <div>
                 <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-emsp-goldDark mb-0.5">Conférence Principale</span>
                 <h4 class="font-extrabold text-emsp-navy text-sm sm:text-base">« De l'EMSP à l'emploi : Foi, Excellence et Réussite »</h4>
-                <p class="text-xs text-slate-600">Intervention d'experts et cadres diplômés du secteur postal et des télécoms.</p>
+                <p class="text-xs text-slate-600 mt-0.5">Intervention d'experts et cadres diplômés des secteurs postal, économie numérique, fintech et logistique.</p>
               </div>
             </div>
-            <span class="text-[11px] font-bold text-emsp-goldDark shrink-0">Plénière</span>
+            <span class="hidden sm:inline text-[11px] font-bold text-emsp-goldDark shrink-0">Plénière</span>
           </div>
 
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-emsp-blue shrink-0">11H00 – 12H15</span>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-emsp-blue">11H00 – 12H15</span>
+                <span class="sm:hidden text-[11px] font-semibold text-slate-400">Interactif</span>
+              </div>
               <div>
-                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Panel Alumni & Questions-Réponses</h4>
-                <p class="text-xs text-slate-500">Conseils méthodologiques, stages, CV et intégration à la vie étudiante.</p>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Panel Alumni &amp; Questions-Réponses</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Conseils méthodologiques, stages, CV et intégration à la vie étudiante.</p>
               </div>
             </div>
-            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Interactif</span>
+            <span class="hidden sm:inline text-[11px] font-semibold text-slate-400 shrink-0">Interactif</span>
           </div>
 
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 shrink-0">12H15 – 13H45</span>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">12H15 – 13H45</span>
+                <span class="sm:hidden text-[11px] font-semibold text-emerald-600">Pause &amp; Partage</span>
+              </div>
               <div>
-                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Prière de Dhouhr & Cocktail déjeunatoire fraternel</h4>
-                <p class="text-xs text-slate-500">Moment spirituel collectif suivi d'un repas offert et réseautage.</p>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Prière de Dhouhr &amp; Cocktail déjeunatoire fraternel</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Moment spirituel collectif suivi d'un repas offert et réseautage.</p>
               </div>
             </div>
-            <span class="text-[11px] font-semibold text-emerald-600 shrink-0">Pause & Partage</span>
+            <span class="hidden sm:inline text-[11px] font-semibold text-emerald-600 shrink-0">Pause &amp; Partage</span>
           </div>
 
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">13H45 – 15H00</span>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">13H45 – 15H00</span>
+                <span class="sm:hidden text-[11px] font-semibold text-slate-400">Clôture 15H00</span>
+              </div>
               <div>
-                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Présentation de la Section EMSP & Clôture</h4>
-                <p class="text-xs text-slate-500">Parrainage des nouveaux arrivants, kits d'accueil et photo de famille.</p>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Présentation de la Section EMSP &amp; Clôture</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Parrainage des nouveaux arrivants, kits d'accueil et photo de famille.</p>
               </div>
             </div>
-            <span class="text-[11px] font-semibold text-slate-400 shrink-0">Clôture 15H00</span>
+            <span class="hidden sm:inline text-[11px] font-semibold text-slate-400 shrink-0">Clôture 15H00</span>
           </div>
         </div>
       </div>
@@ -764,8 +796,8 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-8 card-surface rounded-2xl p-2.5">
-            <div id="map" class="w-full h-72 sm:h-96 rounded-xl overflow-hidden"></div>
+          <div class="lg:col-span-8 card-surface rounded-2xl p-2.5 flex flex-col">
+            <div id="map" class="w-full h-72 sm:h-96 lg:h-full lg:min-h-[420px] flex-1 rounded-xl overflow-hidden"></div>
           </div>
 
           <div class="lg:col-span-4 flex flex-col justify-between gap-4">
@@ -801,7 +833,7 @@
               <p class="text-xs text-slate-300">
                 Une équipe AEEMCI sera présente à l'entrée dès 08H30 pour vous guider.
               </p>
-              <a href="https://wa.me/2250700000000?text=Salam%20Aleykoum%2C%20je%20souhaite%20des%20informations%20sur%20MARHABA%202026%20%C3%A0%20l'EMSP" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emsp-gold hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">
+              <a href="https://wa.me/2250711985810?text=Salam%20Aleykoum%2C%20je%20souhaite%20des%20informations%20sur%20MARHABA%202026%20%C3%A0%20l'EMSP" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emsp-gold hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">
                 <i class="fa-brands fa-whatsapp text-sm"></i>
                 <span>Contacter l'Organisation</span>
               </a>
@@ -860,7 +892,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-emsp-navyDeep text-slate-400 py-10 border-t border-emsp-navy pb-24 md:pb-10">
+  <footer class="bg-emsp-navyDeep text-slate-400 pt-10 pb-24 md:py-10 border-t border-emsp-navy">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
         <div class="flex items-center gap-3">
@@ -1012,6 +1044,7 @@
           <span style="font-size:11px;color:#64748b;">Km 4, Bd de Marseille, Treichville</span>
         </div>`
       ).openPopup();
+      setTimeout(() => map.invalidateSize(), 350);
     }
 
     // Live participant social proof
